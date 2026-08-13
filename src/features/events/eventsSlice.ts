@@ -11,7 +11,7 @@ const seedNotifications = (): NotificationItem[] => [
   { id: 'notif-5', eventId: 'seed-ride-004', type: 'event', message: 'Wednesday Worlds rescheduled to Thursday', read: true, createdAt: '2026-08-01T11:45:00' },
   { id: 'notif-6', eventId: 'seed-ride-009', type: 'event', message: 'Beginner MTB Clinic: Church Street Park', read: false, createdAt: '2026-08-08T08:00:00' },
   { id: 'notif-cmt-1', eventId: 'seed-ride-001', type: 'comment', message: 'Piedmont Pedalers commented on Saturday Morning Coffee Ride', read: false, createdAt: '2026-08-09T14:30:00', fromUserId: 'other-creator-1', commentId: 'seed-cmt-001' },
-  { id: 'notif-cmt-2', eventId: 'seed-ride-001', type: 'reply', message: 'Ride Leader replied to your comment on Saturday Morning Coffee Ride', read: false, createdAt: '2026-08-09T15:00:00', fromUserId: 'demo-user-1', commentId: 'seed-cmt-002' },
+  { id: 'notif-cmt-2', eventId: 'seed-ride-001', type: 'reply', message: 'Demo Rider replied to your comment on Saturday Morning Coffee Ride', read: false, createdAt: '2026-08-09T15:00:00', fromUserId: 'demo-user-1', commentId: 'seed-cmt-002' },
   { id: 'notif-cmt-3', eventId: 'seed-ride-003', type: 'comment', message: 'Piedmont Pedalers commented on Gravel Grinder: Cane Creek Loop', read: false, createdAt: '2026-08-07T06:00:00', fromUserId: 'other-creator-1', commentId: 'seed-cmt-011' },
 ];
 

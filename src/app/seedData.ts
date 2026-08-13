@@ -10,15 +10,8 @@ const BREVARD: [number, number] = [35.2803, -82.7704];
 
 const DEMO_USER = {
   id: 'demo-user-1',
-  email: 'demo@rideleader.com',
-  displayName: 'Ride Leader',
-  createdAt: new Date('2026-04-09').toISOString(),
-};
-
-const DEMO_RIDER = {
-  id: 'demo-rider-1',
-  email: 'demo@weekendrider.com',
-  displayName: 'Weekend Rider',
+  email: 'demo@rider.com',
+  displayName: 'Demo Rider',
   createdAt: new Date('2026-04-09').toISOString(),
 };
 
@@ -77,7 +70,7 @@ const seedEvents: RideEvent[] = [
     distance: 22,
     elevationGain: 450,
     maxRiders: 20,
-    registeredRiders: [DEMO_USER.id, DEMO_RIDER.id],
+    registeredRiders: [DEMO_USER.id],
     providedItems: [
       { name: 'Coffee', quantity: 'Few', description: 'First round on the leader!' },
       { name: 'Route Map', quantity: 'Plenty', description: 'GPX file shared day before' },
@@ -92,8 +85,8 @@ const seedEvents: RideEvent[] = [
     requirements: [],
     parkingNotes: 'Park in the Matthews Town Center deck — free on weekends.',
     weatherNotes: 'Ride cancelled if rain is actively falling. Check the club WhatsApp by 7am.',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -133,8 +126,8 @@ const seedEvents: RideEvent[] = [
     requirements: ['Must be 16+', 'Helmet required'],
     parkingNotes: 'Large lot at the park entrance. Lock your car — laptops have been taken before.',
     weatherNotes: 'Postponed to Wednesday if thunderstorm risk > 40%.',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -176,8 +169,8 @@ const seedEvents: RideEvent[] = [
     requirements: ['Must be 16+', 'Helmet required', 'Sunglasses recommended for gravel sections'],
     parkingNotes: 'Gate 2 lot has room for ~30 cars. Overflow at gate 1 — add 0.5mi ride to start.',
     weatherNotes: 'Ride happens in all but thunderstorm conditions. Gravel drains well.',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -215,8 +208,8 @@ const seedEvents: RideEvent[] = [
     requirements: ['Must be 18+', 'Helmet required', 'Ave 22+ mph on flat group rides'],
     parkingNotes: 'Upper lot is the first one on the right after the entrance gate.',
     weatherNotes: 'Check the weekly thread by 5am. Rain cancels.',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -300,8 +293,8 @@ const seedEvents: RideEvent[] = [
     requirements: ['No experience required', 'All ages welcome', 'Under 16 with adult'],
     parkingNotes: 'Church Street Park main parking lot. Picnic shelter is to the right of the playground.',
     weatherNotes: 'Clinic moves indoors (rain plan at the Matthews Community Center).',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -339,8 +332,8 @@ const seedEvents: RideEvent[] = [
     requirements: [],
     parkingNotes: 'Visitor center lot — free entry for ride participants.',
     weatherNotes: 'Light rain is fine. Heavy rain or lightning cancels.',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -408,7 +401,7 @@ const seedEvents: RideEvent[] = [
     distance: 25,
     elevationGain: 3800,
     maxRiders: 12,
-    registeredRiders: [DEMO_USER.id, DEMO_RIDER.id],
+    registeredRiders: [DEMO_USER.id],
     providedItems: [
       { name: 'Shuttle', quantity: 'Plenty', description: 'Two trucks running laps' },
       { name: 'Lunch', quantity: 'Plenty', description: 'Trailhead BBQ' },
@@ -422,8 +415,8 @@ const seedEvents: RideEvent[] = [
     requirements: ['Must be 18+', 'Expert level skills'],
     parkingNotes: 'The Kitsuma trailhead lot is small — carpool strongly encouraged.',
     weatherNotes: 'Perfect fall day — mid 50s and sunny.',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -533,7 +526,7 @@ const seedEventsExtra: RideEvent[] = [
     distance: 10,
     elevationGain: 120,
     maxRiders: 20,
-    registeredRiders: [DEMO_USER.id, DEMO_RIDER.id],
+    registeredRiders: [DEMO_USER.id],
     providedItems: [
       { name: 'Coffee', quantity: 'Plenty', description: '' },
     ],
@@ -544,8 +537,8 @@ const seedEventsExtra: RideEvent[] = [
     requirements: [],
     parkingNotes: 'Sycamore Cycles lot.',
     weatherNotes: 'Beautiful fall day.',
-    contactName: 'Ride Leader',
-    contactEmail: 'demo@rideleader.com',
+    contactName: 'Demo Rider',
+    contactEmail: 'demo@rider.com',
     contactPhone: '',
     imageUrl: '',
     isPrivate: false,
@@ -600,9 +593,6 @@ export function ensureSeedData() {
   const existingUsers = JSON.parse(localStorage.getItem('group-ride-users') || '[]');
   if (!existingUsers.find((u: any) => u.email === DEMO_USER.email)) {
     existingUsers.push({ ...DEMO_USER, password: 'demo1234' });
-  }
-  if (!existingUsers.find((u: any) => u.email === DEMO_RIDER.email)) {
-    existingUsers.push({ ...DEMO_RIDER, password: 'demo1234' });
   }
   localStorage.setItem('group-ride-users', JSON.stringify(existingUsers));
 

@@ -5,10 +5,7 @@ import { login, register, setUser } from '../../features/auth/authSlice';
 import { createProfile } from '../../features/profile/profileSlice';
 import type { User } from '../../types';
 
-const demoUsers = [
-  { id: 'demo-user-1', email: 'demo@rideleader.com', displayName: 'Ride Leader', createdAt: new Date().toISOString(), password: 'demo1234' },
-  { id: 'demo-rider-1', email: 'demo@weekendrider.com', displayName: 'Weekend Rider', createdAt: new Date().toISOString(), password: 'demo1234' },
-];
+const demoUser = { id: 'demo-user-1', email: 'demo@rider.com', displayName: 'Demo Rider', createdAt: new Date().toISOString(), password: 'demo1234' };
 
 const AuthPage: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -37,8 +34,8 @@ const AuthPage: React.FC = () => {
     }
   };
 
-  const loadDemo = async (user: typeof demoUsers[0]) => {
-    const u: User = { id: user.id, email: user.email, displayName: user.displayName, createdAt: user.createdAt };
+  const loadDemo = async () => {
+    const u: User = { id: demoUser.id, email: demoUser.email, displayName: demoUser.displayName, createdAt: demoUser.createdAt };
     dispatch(setUser(u));
     await dispatch(createProfile({ userId: u.id, displayName: u.displayName }));
     navigate('/', { replace: true });
@@ -83,15 +80,9 @@ const AuthPage: React.FC = () => {
         </div>
 
         <div className="demo-section">
-          <div className="demo-label">Quick Demo</div>
-          <div className="demo-toggles">
-            <button className="demo-btn active" onClick={() => loadDemo(demoUsers[0])}>
-              Ride Leader
-            </button>
-            <button className="demo-btn" onClick={() => loadDemo(demoUsers[1])}>
-              Weekend Rider
-            </button>
-          </div>
+          <button className="demo-btn" onClick={loadDemo}>
+            Demo
+          </button>
         </div>
       </div>
     </div>

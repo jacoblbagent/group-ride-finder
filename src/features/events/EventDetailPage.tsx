@@ -237,7 +237,7 @@ const EventDetailPage: React.FC = () => {
 
             {creatorProfile && (
               <div className="sidebar-card" style={{ marginTop: 12 }}>
-                <h3 style={{ fontSize: '.9rem', color: 'var(--stone-600)', marginBottom: 8 }}>Ride Leader</h3>
+                <h3 style={{ fontSize: '.9rem', color: 'var(--stone-600)', marginBottom: 8 }}>Contact</h3>
                 <div className="contact-row">
                   <Link to={`/profile?userId=${event.creatorId}`} className="contact-link">
                     {creatorProfile.avatarUrl ? (
