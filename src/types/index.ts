@@ -4,7 +4,6 @@ export interface User {
   email: string;
   displayName: string;
   createdAt: string;
-  userType: 'rider' | 'club';
 }
 
 export interface AuthState {
@@ -12,7 +11,6 @@ export interface AuthState {
   isAuthenticated: boolean;
   loading: boolean;
   error: string | null;
-  userType: 'rider' | 'club';
 }
 
 // ─── User Profile ───

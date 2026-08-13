@@ -13,7 +13,6 @@ interface RegisterPayload {
   email: string;
   password: string;
   displayName: string;
-  userType: 'rider' | 'club';
 }
 
 const loadUser = (): User | null => {
@@ -30,7 +29,6 @@ const initialState: AuthState = {
   isAuthenticated: !!loadUser(),
   loading: false,
   error: null,
-  userType: 'rider',
 };
 
 export const register = createAsyncThunk<User, RegisterPayload>(
@@ -48,7 +46,6 @@ export const register = createAsyncThunk<User, RegisterPayload>(
       email: payload.email,
       displayName: payload.displayName,
       createdAt: new Date().toISOString(),
-      userType: payload.userType,
     };
     existing.push({ ...user, password: payload.password });
     localStorage.setItem('group-ride-users', JSON.stringify(existing));
@@ -88,9 +85,6 @@ const authSlice = createSlice({
       state.isAuthenticated = true;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(action.payload));
     },
-    setUserType(state, action) {
-      state.userType = action.payload;
-    },
     clearError(state) {
       state.error = null;
     },
@@ -126,7 +120,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout, setUser, setUserType, clearError } = authSlice.actions;
+export const { logout, setUser, clearError } = authSlice.actions;
 export default authSlice.reducer;
 
 // Re-export for convenience

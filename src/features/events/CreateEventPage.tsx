@@ -194,13 +194,8 @@ const CreateEventPage: React.FC = () => {
     if (guardRef.current) return;
     guardRef.current = true;
     if (!user) {
-      navigate('/auth');
-      dispatch(addToast({ message: 'Please sign in to create group rides', type: 'warning' }));
-      return;
-    }
-    if (user.userType !== 'club') {
       navigate('/');
-      dispatch(addToast({ message: 'Only clubs can create group rides', type: 'warning' }));
+      dispatch(addToast({ message: 'Please sign in to create group rides', type: 'warning' }));
       return;
     }
     // Randomize mock data on page load

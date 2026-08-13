@@ -13,7 +13,6 @@ const DEMO_USER = {
   email: 'demo@rideleader.com',
   displayName: 'Ride Leader',
   createdAt: new Date('2026-04-09').toISOString(),
-  userType: 'club' as const,
 };
 
 const DEMO_RIDER = {
@@ -21,7 +20,6 @@ const DEMO_RIDER = {
   email: 'demo@weekendrider.com',
   displayName: 'Weekend Rider',
   createdAt: new Date('2026-04-09').toISOString(),
-  userType: 'rider' as const,
 };
 
 const demoProfile: UserProfile = {
