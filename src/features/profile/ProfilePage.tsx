@@ -56,6 +56,8 @@ const PACE_LABELS: Record<string, string> = {
 const RideDatesTab: React.FC<{ userId: string }> = ({ userId }) => {
   const { items } = useAppSelector((s) => s.events);
   const [tab, setTab] = useState<'upcoming' | 'past' | 'mine'>('upcoming');
+  const [page, setPage] = useState<Record<string, number>>({ upcoming: 1, past: 1, mine: 1 });
+  const PAGE_SIZE = 5;
 
   const userEvents = items.filter(
     (e) => e.creatorId === userId || e.registeredRiders.includes(userId)
@@ -69,39 +71,44 @@ const RideDatesTab: React.FC<{ userId: string }> = ({ userId }) => {
   const created = items.filter((e) => e.creatorId === userId);
   const signedUp = items.filter((e) => e.registeredRiders.includes(userId) && e.creatorId !== userId);
 
+  const handleTabChange = (t: typeof tab) => {
+    setTab(t);
+    if (!page[t]) setPage((p) => ({ ...p, [t]: 1 }));
+  };
+
+  const paginate = (list: typeof upcoming, t: typeof tab) => {
+    const p = page[t] || 1;
+    const start = (p - 1) * PAGE_SIZE;
+    return list.slice(start, start + PAGE_SIZE);
+  };
+
+  const totalPages = (list: typeof upcoming) => Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+
   return (
-    <section className="profile-section">
+    <section className="profile-section tabs-section">
       <div className="dig-dates-tabs">
-        <button className={`tab-btn ${tab === 'upcoming' ? 'active' : ''}`} onClick={() => setTab('upcoming')}>
+        <button className={`tab-btn ${tab === 'upcoming' ? 'active' : ''}`} onClick={() => handleTabChange('upcoming')}>
           Upcoming {!!upcoming.length && <span className="tab-count">{upcoming.length}</span>}
         </button>
-        <button className={`tab-btn ${tab === 'past' ? 'active' : ''}`} onClick={() => setTab('past')}>
+        <button className={`tab-btn ${tab === 'past' ? 'active' : ''}`} onClick={() => handleTabChange('past')}>
           Past {!!past.length && <span className="tab-count">{past.length}</span>}
         </button>
-        <button className={`tab-btn ${tab === 'mine' ? 'active' : ''}`} onClick={() => setTab('mine')}>
+        <button className={`tab-btn ${tab === 'mine' ? 'active' : ''}`} onClick={() => handleTabChange('mine')}>
           My Rides {!!(created.length + signedUp.length) && <span className="tab-count">{created.length + signedUp.length}</span>}
         </button>
       </div>
 
       {tab === 'mine' ? (
-        <>
-          {created.length === 0 && signedUp.length === 0 ? (
+        (() => {
+          const allMine = [...created, ...signedUp];
+          const tp = totalPages(allMine);
+          const items = paginate(allMine, 'mine');
+          return allMine.length === 0 ? (
             <p className="muted" style={{ padding: '24px 0' }}>No rides yet.</p>
           ) : (
+            <>
             <div className="dig-date-list">
-              {created.map((e) => (
-                <Link to={`/events/${e.id}`} key={e.id} className="dig-date-card">
-                  <div className="ddc-left">
-                    <span className="ddc-date">{new Date(e.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
-                    <span className="ddc-time">{e.startTime}</span>
-                  </div>
-                  <div className="ddc-mid">
-                    <span className="ddc-title">{e.title}</span>
-                    <span className="ddc-trail">{e.routeName} · {e.locationName}</span>
-                  </div>
-                </Link>
-              ))}
-              {signedUp.map((e) => (
+              {items.map((e) => (
                 <Link to={`/events/${e.id}`} key={e.id} className="dig-date-card">
                   <div className="ddc-left">
                     <span className="ddc-date">{new Date(e.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
@@ -114,51 +121,75 @@ const RideDatesTab: React.FC<{ userId: string }> = ({ userId }) => {
                 </Link>
               ))}
             </div>
-          )}
-        </>
-      ) : (
-        tab === 'upcoming' ? (
-          upcoming.length === 0 ? (
-            <p className="muted" style={{ textAlign: 'center', padding: '24px 0' }}>No upcoming rides.</p>
-          ) : (
-            <div className="dig-date-list">
-              {upcoming.slice(0, 10).map((e) => (
-                <Link to={`/events/${e.id}`} key={e.id} className="dig-date-card">
-                  <div className="ddc-left">
-                    <span className="ddc-date">
-                      {new Date(e.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
-                    </span>
-                    <span className="ddc-time">{e.startTime}</span>
-                  </div>
-                  <div className="ddc-mid">
-                    <span className="ddc-title">{e.title}</span>
-                    <span className="ddc-trail">{PACE_LABELS[e.pace]} · {e.distance}mi · {e.locationName}</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )
+              {tp > 1 && (
+                <div className="pagination-row">
+                  <button className="btn btn-ghost btn-sm" disabled={(page.mine || 1) <= 1} onClick={() => setPage((p) => ({ ...p, mine: (p.mine || 1) - 1 }))}>← Prev</button>
+                  <span className="pagination-info">Page {(page.mine || 1)} of {tp}</span>
+                  <button className="btn btn-ghost btn-sm" disabled={(page.mine || 1) >= tp} onClick={() => setPage((p) => ({ ...p, mine: (p.mine || 1) + 1 }))}>Next →</button>
+                </div>
+              )}
+            </>
+          );
+        })()
+      ) : tab === 'upcoming' ? (
+        upcoming.length === 0 ? (
+          <p className="muted" style={{ textAlign: 'center', padding: '24px 0' }}>No upcoming rides.</p>
         ) : (
-          past.length === 0 ? (
-            <p className="muted" style={{ textAlign: 'center', padding: '24px 0' }}>No past rides yet.</p>
-          ) : (
-            <div className="dig-date-list">
-              {past.slice(0, 10).map((e) => (
-                <Link to={`/events/${e.id}`} key={e.id} className="dig-date-card">
-                  <div className="ddc-left">
-                    <span className="ddc-date">
-                      {new Date(e.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
-                    </span>
-                    <span className="ddc-time">{e.startTime}</span>
-                  </div>
-                  <div className="ddc-mid">
-                    <span className="ddc-title">{e.title}</span>
-                    <span className="ddc-trail">{PACE_LABELS[e.pace]} · {e.distance}mi · {e.locationName}</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )
+          <>
+          <div className="dig-date-list">
+            {paginate(upcoming, 'upcoming').map((e) => (
+              <Link to={`/events/${e.id}`} key={e.id} className="dig-date-card">
+                <div className="ddc-left">
+                  <span className="ddc-date">
+                    {new Date(e.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                  </span>
+                  <span className="ddc-time">{e.startTime}</span>
+                </div>
+                <div className="ddc-mid">
+                  <span className="ddc-title">{e.title}</span>
+                  <span className="ddc-trail">{PACE_LABELS[e.pace]} · {e.distance}mi · {e.locationName}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+            {(totalPages(upcoming) > 1) && (
+              <div className="pagination-row">
+                <button className="btn btn-ghost btn-sm" disabled={(page.upcoming || 1) <= 1} onClick={() => setPage((p) => ({ ...p, upcoming: (p.upcoming || 1) - 1 }))}>← Prev</button>
+                <span className="pagination-info">Page {(page.upcoming || 1)} of {totalPages(upcoming)}</span>
+                <button className="btn btn-ghost btn-sm" disabled={(page.upcoming || 1) >= totalPages(upcoming)} onClick={() => setPage((p) => ({ ...p, upcoming: (p.upcoming || 1) + 1 }))}>Next →</button>
+              </div>
+            )}
+          </>
+        )
+      ) : (
+        past.length === 0 ? (
+          <p className="muted" style={{ textAlign: 'center', padding: '24px 0' }}>No past rides yet.</p>
+        ) : (
+          <>
+          <div className="dig-date-list">
+            {paginate(past, 'past').map((e) => (
+              <Link to={`/events/${e.id}`} key={e.id} className="dig-date-card">
+                <div className="ddc-left">
+                  <span className="ddc-date">
+                    {new Date(e.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                  </span>
+                  <span className="ddc-time">{e.startTime}</span>
+                </div>
+                <div className="ddc-mid">
+                  <span className="ddc-title">{e.title}</span>
+                  <span className="ddc-trail">{PACE_LABELS[e.pace]} · {e.distance}mi · {e.locationName}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+            {(totalPages(past) > 1) && (
+              <div className="pagination-row">
+                <button className="btn btn-ghost btn-sm" disabled={(page.past || 1) <= 1} onClick={() => setPage((p) => ({ ...p, past: (p.past || 1) - 1 }))}>← Prev</button>
+                <span className="pagination-info">Page {(page.past || 1)} of {totalPages(past)}</span>
+                <button className="btn btn-ghost btn-sm" disabled={(page.past || 1) >= totalPages(past)} onClick={() => setPage((p) => ({ ...p, past: (p.past || 1) + 1 }))}>Next →</button>
+              </div>
+            )}
+          </>
         )
       )}
     </section>
@@ -181,16 +212,15 @@ const ProfilePage: React.FC = () => {
     return <div className="profile-page"><p className="muted">Profile not found.</p></div>;
   }
 
-  const theme = profile.theme;
   const hasSocial = Object.entries(profile.socialLinks).filter(([, v]) => v).length > 0;
   const hasCustomFields = profile.customFields.filter((f) => f.label && f.value).length > 0;
 
   return (
     <div className="profile-page">
-      <div className={`profile-header ${theme.layout}`}>
+      <div className={`profile-header ${profile.theme.layout}`}>
         <div className="profile-cover" style={{
-          background: theme.headerImage
-            ? `url(${theme.headerImage}) ${theme.coverPosition}% / cover no-repeat`
+          background: profile.theme.headerImage
+            ? `url(${profile.theme.headerImage}) ${profile.theme.coverPosition}% / cover no-repeat`
             : 'linear-gradient(135deg, var(--blue-700) 0%, #1a1a2e 100%)',
         }} />
         <div className="profile-avatar-section">
@@ -258,7 +288,7 @@ const ProfilePage: React.FC = () => {
           <section className="profile-section">
             <h3>Ride Types</h3>
             <div className="tag-grid">
-              {profile.rideTypes.map((s) => <span key={s} className="tag active">{s}</span>)}
+              {profile.rideTypes.map((s) => <span key={s} className="tag">{s}</span>)}
             </div>
           </section>
         )}
@@ -267,21 +297,21 @@ const ProfilePage: React.FC = () => {
           <section className="profile-section">
             <h3>Certifications</h3>
             <div className="tag-grid">
-              {profile.certifications.map((c) => <span key={c} className="tag active">{c}</span>)}
+              {profile.certifications.map((c) => <span key={c} className="tag">{c}</span>)}
             </div>
           </section>
         )}
 
-        {theme.showBikes && profile.bikeList.length > 0 && (
+        {profile.bikeList.length > 0 && (
           <section className="profile-section">
             <h3>My Bikes</h3>
             <div className="tag-grid">
-              {profile.bikeList.map((g) => <span key={g} className="tag active">{g}</span>)}
+              {profile.bikeList.map((g) => <span key={g} className="tag">{g}</span>)}
             </div>
           </section>
         )}
 
-        {theme.showSocial && hasSocial && (
+        {hasSocial && (
           <section className="profile-section">
             <h3>Social & Links</h3>
             <div className="social-links">

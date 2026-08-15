@@ -55,8 +55,6 @@ export interface ProfileTheme {
   headerImage: string;
   coverPosition: number;
   showStats: boolean;
-  showBikes: boolean;
-  showSocial: boolean;
   layout: 'standard' | 'compact' | 'hero';
 }
 

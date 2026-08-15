@@ -328,6 +328,7 @@ const CreateEventPage: React.FC = () => {
       </div>
 
       <form onSubmit={handleSubmit} className="event-form">
+        <span className="form-section-label">Details</span>
         <div className="form-section">
           <div className="form-group">
             <label>Event Title *</label>
@@ -337,17 +338,60 @@ const CreateEventPage: React.FC = () => {
             <label>Description *</label>
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} placeholder="Describe the ride, the route, the vibe, and what riders can expect." required />
           </div>
-          <div className="form-row">
-            <RideAutocomplete
-              routeName={routeName}
-              trailSystem={trailSystem}
-              onRouteNameChange={setRouteName}
-              onTrailSystemChange={setTrailSystem}
-            />
+          <div className="form-row three">
+            <div className="form-group">
+              <label>Pace</label>
+              <select value={pace} onChange={(e) => setPace(e.target.value as any)}>
+                {PACE_OPTIONS.map((p) => (
+                  <option key={p} value={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</option>
+                ))}
+              </select>
+            </div>
+            <div className="form-group">
+              <label>Terrain</label>
+              <select value={terrain} onChange={(e) => setTerrain(e.target.value as any)}>
+                {TERRAIN_OPTIONS.map((t) => (
+                  <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>
+                ))}
+              </select>
+            </div>
+            <div className="form-group">
+              <label>Max Riders</label>
+              <input type="number" min={1} max={200} value={maxRiders} onChange={(e) => setMaxRiders(parseInt(e.target.value) || 1)} />
+            </div>
           </div>
           <div className="form-row">
             <div className="form-group flex-1">
-              <label>Location Name *</label>
+              <label>Distance (miles) *</label>
+              <input type="number" min={0} step={0.1} value={distance} onChange={(e) => setDistance(parseFloat(e.target.value) || 0)} required />
+            </div>
+            <div className="form-group flex-1">
+              <label>Elevation Gain (feet)</label>
+              <input type="number" min={0} value={elevationGain} onChange={(e) => setElevationGain(parseInt(e.target.value) || 0)} />
+            </div>
+          </div>
+          <div className="form-group">
+            <label>Requirements (one per line)</label>
+            <textarea
+              value={requirements}
+              onChange={(e) => setRequirements(e.target.value)}
+              rows={4}
+              placeholder="Helmet required&#10;Road bike in good condition&#10;22+ mph group pace ability&#10;Must have front and rear lights"
+            />
+          </div>
+        </div>
+
+        <span className="form-section-label">Route</span>
+        <div className="form-section">
+          <RideAutocomplete
+            routeName={routeName}
+            trailSystem={trailSystem}
+            onRouteNameChange={setRouteName}
+            onTrailSystemChange={setTrailSystem}
+          />
+          <div className="form-row">
+            <div className="form-group flex-1">
+              <label>Start Location *</label>
               <input type="text" value={locationName} onChange={(e) => setLocationName(e.target.value)} placeholder="e.g. The Gear Coop — 123 Main St" required />
             </div>
             <div className="form-group flex-1">
@@ -355,6 +399,10 @@ const CreateEventPage: React.FC = () => {
               <input type="text" value={meetingPoint} onChange={(e) => setMeetingPoint(e.target.value)} placeholder="e.g. By the picnic tables out front" />
             </div>
           </div>
+        </div>
+
+        <span className="form-section-label">Schedule</span>
+        <div className="form-section">
           <div className="form-row">
             <div className="form-group flex-1">
               <label>Date *</label>
@@ -386,47 +434,10 @@ const CreateEventPage: React.FC = () => {
               </div>
             )}
           </div>
-          <div className="form-row three">
-            <div className="form-group">
-              <label>Pace</label>
-              <select value={pace} onChange={(e) => setPace(e.target.value as any)}>
-                {PACE_OPTIONS.map((p) => (
-                  <option key={p} value={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Terrain</label>
-              <select value={terrain} onChange={(e) => setTerrain(e.target.value as any)}>
-                {TERRAIN_OPTIONS.map((t) => (
-                  <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Max Riders</label>
-              <input type="number" min={1} max={200} value={maxRiders} onChange={(e) => setMaxRiders(parseInt(e.target.value) || 1)} />
-            </div>
-          </div>
-          <div className="form-row three">
-            <div className="form-group flex-1">
-              <label>Distance (miles) *</label>
-              <input type="number" min={0} step={0.1} value={distance} onChange={(e) => setDistance(parseFloat(e.target.value) || 0)} required />
-            </div>
-            <div className="form-group flex-1">
-              <label>Elevation Gain (feet)</label>
-              <input type="number" min={0} value={elevationGain} onChange={(e) => setElevationGain(parseInt(e.target.value) || 0)} />
-            </div>
-          </div>
-          <div className="form-group">
-            <label>Requirements (one per line)</label>
-            <textarea
-              value={requirements}
-              onChange={(e) => setRequirements(e.target.value)}
-              rows={4}
-              placeholder="Helmet required&#10;Road bike in good condition&#10;22+ mph group pace ability&#10;Must have front and rear lights"
-            />
-          </div>
+        </div>
+
+        <span className="form-section-label">Contact</span>
+        <div className="form-section">
           <div className="form-row three">
             <div className="form-group flex-1">
               <label>Contact Name *</label>
@@ -441,8 +452,12 @@ const CreateEventPage: React.FC = () => {
               <input type="tel" value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} placeholder="(555) 123-4567" />
             </div>
           </div>
+        </div>
+
+        <span className="form-section-label">Image</span>
+        <div className="form-section">
           <div className="form-group">
-            <label>Event Image</label>
+            <label>Ride Image</label>
             <div
               className={`image-drop-zone ${dragOver ? 'drag-over' : ''} ${imagePreview ? 'has-image' : ''}`}
               onDrop={handleDrop}
@@ -467,8 +482,8 @@ const CreateEventPage: React.FC = () => {
           </div>
         </div>
 
+        <span className="form-section-label">Location</span>
         <div className="form-section">
-          <h2>Location & Route</h2>
           <div className="form-group">
             <label>Address / Start Location</label>
             <input type="text" value={locationName} onChange={(e) => setLocationName(e.target.value)} placeholder="e.g. The Gear Coop, 123 Main St" />
